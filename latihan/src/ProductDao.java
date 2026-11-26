@@ -20,10 +20,9 @@ public class ProductDao {
             
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, product.getName());
-                ps.setDouble(1, product.getPrice());
+                ps.setDouble(2, product.getPrice());
                 ps.setInt(3, product.getStock());
                 int affected = ps.executeUpdate();
-
                 conn.commit();
                 return affected > 0;
             }
